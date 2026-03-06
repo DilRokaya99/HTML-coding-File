@@ -1,0 +1,25 @@
+<html>
+    <head>
+        <title>
+            bank statement
+        </title>
+    </head>
+    <body>
+            <button onclick="deposite()">deposite</button>
+            <button onclick="display()">display</button>
+        <script>
+            function deposite(){
+                var d=parseInt(prompt("enter deposite money:"));
+                document.write("your deposited money:",d,"<br>");
+                var w=parseInt(prompt("withdraw money:"));
+                if(d>w){
+                    d=d-w;
+                    document.write("after withdraw your new money:",d);
+                }
+                else{
+                    document.write("not enough money:");
+                }
+            }
+        </script>
+    </body>
+</html>

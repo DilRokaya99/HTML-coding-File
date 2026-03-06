@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Game</title>
+</head>
+<body>
+    <h1>WELCOME TO OUR QUIZ GAME</h1>
+    <p id="question"></p>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next Question</button>
+    <p id="result"></p>
+
+    <script>
+        const questions = [
+            {
+                question: "Where is Mount Everest located?",
+                options: ["Nepal", "China", "Bhutan", "India"],
+                answer: 0
+            },
+            {
+                question: "Which is the largest district of Nepal?",
+                options: ["Jhapa", "Kathmandu", "Dolpa", "Palpa"],
+                answer: 2
+            },
+            {
+                question: "Which is the smallest district of Nepal?",
+                options: ["Rolpa", "Dolpa", "Palpa", "Manang"],
+                answer: 3
+            },
+            {
+                question: "Which is the largest lake of Nepal?",
+                options: ["Shyarpu", "Rara", "Fewā", "Shey Phoksundo"],
+                answer: 1
+            },
+            {
+                question: "Which is the largest country in the world?",
+                options: ["Nepal", "India", "China", "Russia"],
+                answer: 3
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function nextQuestion() {
+            if (currentQuestion >= questions.length) {
+                document.getElementById("question").innerText = "Quiz completed!";
+                document.getElementById("options").innerHTML = "";
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            document.getElementById("question").innerText = q.question;
+
+            const optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+
+            q.options.forEach((option, index) => {
+                const btn = document.createElement("button");
+                btn.innerText = option;
+                btn.onclick = () => checkAnswer(index);
+                optionsDiv.appendChild(btn);
+                optionsDiv.appendChild(document.createElement("br"));
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const correct = questions[currentQuestion].answer;
+            const result = selectedIndex === correct ? "✅ Correct!" : "❌ Incorrect.";
+            document.getElementById("result").innerText = result;
+            currentQuestion++;
+        }
+        nextQuestion();
+    </script>
+</body>
+</html>
